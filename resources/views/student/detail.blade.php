@@ -1,25 +1,59 @@
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Details</title>
-</head>
-<body>
+@extends('layouts.app')
 
-    <h1>Student Details</h1>
+@section('title', 'Student Details')
 
-    <p><strong>ID:</strong> {{ $student->id }}</p>
-    <p><strong>Name:</strong> {{ $student->name }}</p>
-    <p><strong>Email:</strong> {{ $student->email }}</p>
-    <p><strong>Phone:</strong> {{ $student->phone }}</p>
-    <p><strong>Address:</strong> {{ $student->address }}</p>
-    <p><strong>Date of Birth:</strong> {{ $student->date_of_birth }}</p>
+@section('content')
 
-    <a href="{{ route('students.index') }}">Back to Student List</a>
+<h1>Student Details</h1>
 
-    <br><br>
+<table border="1" cellpadding="10" cellspacing="0">
 
-    <a href="{{ route('students.edit', $student->id) }}">Edit Student</a>
+    <tr>
+        <th>ID</th>
+        <td>{{ $student->id }}</td>
+    </tr>
 
-</body>
-</html>
+    <tr>
+        <th>Name</th>
+        <td>{{ $student->name }}</td>
+    </tr>
+
+    <tr>
+        <th>Email</th>
+        <td>{{ $student->email }}</td>
+    </tr>
+
+    <tr>
+        <th>Phone</th>
+        <td>{{ $student->phone }}</td>
+    </tr>
+
+    <tr>
+        <th>Address</th>
+        <td>{{ $student->address ?? 'N/A' }}</td>
+    </tr>
+
+    <tr>
+        <th>Date of Birth</th>
+        <td>
+            {{ $student->date_of_birth?->format('Y-m-d') ?? 'N/A' }}
+        </td>
+    </tr>
+
+    <tr>
+        <th>Age</th>
+        <td>{{ $student->age ?? 'N/A' }}</td>
+    </tr>
+
+</table>
+
+<br>
+
+<a href="{{ route('students.edit', $student) }}">Edit Student</a>
+
+<br><br>
+
+<a href="{{ route('students.index') }}">Back to Students</a>
+
+@endsection
