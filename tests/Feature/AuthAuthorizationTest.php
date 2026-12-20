@@ -364,9 +364,16 @@ test('course and student list numbers restart at one and stay sequential', funct
         ->assertSee('Second Visible Course');
 
     $this->get(route('students.index'))
-        ->assertSeeInOrder(['<td>1</td>', '<td>2</td>'], false)
-        ->assertSee('First Visible Student')
-        ->assertSee('Second Visible Student');
+        ->assertOk()
+        ->assertSee('<tbody id="student-table-body"></tbody>', false)
+        ->assertDontSee('First Visible Student')
+        ->assertDontSee('Second Visible Student');
+
+    $this->getJson(route('students.data'))
+        ->assertOk()
+        ->assertJsonCount(2, 'students')
+        ->assertJsonPath('students.0.name', 'First Visible Student')
+        ->assertJsonPath('students.1.name', 'Second Visible Student');
 });
 
 test('administrator can create and delete courses owned by any user', function () {
