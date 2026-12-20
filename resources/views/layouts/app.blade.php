@@ -5,6 +5,8 @@
     <title>@yield('title', 'Training Institute')</title>
 </head>
 <body>
+    
+    <x-navbar />
 
     <nav>
         <a href="{{ route('students.index') }}">Students</a> |
