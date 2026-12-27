@@ -3,27 +3,36 @@
 @section('title', 'Login')
 
 @section('content')
-<h1>Login</h1>
-
-@include('partials.errors')
-
-<form action="{{ route('login') }}" method="POST">
-    @csrf
-
-    <div>
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email" value="{{ old('email') }}" required>
+<div class="mx-auto w-full max-w-md py-4">
+    <div class="mb-6 text-center">
+        <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Training Institute</p>
+        <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900">Welcome back</h1>
+        <p class="mt-2 text-sm text-slate-600">Sign in to manage your courses and students.</p>
     </div>
 
-    <br>
+    <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+        @include('partials.errors')
 
-    <div>
-        <label for="password">Password:</label><br>
-        <input type="password" id="password" name="password" required>
-    </div>
+        <form action="{{ route('login') }}" method="POST" class="space-y-5">
+            @csrf
 
-    <br>
+            <div>
+                <label class="mb-1.5 block text-sm font-medium text-slate-700" for="email">Email</label>
+                <input class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" type="email" id="email" name="email" value="{{ old('email') }}" autocomplete="email" required>
+            </div>
 
-    <button type="submit">Login</button>
-</form>
+            <div>
+                <label class="mb-1.5 block text-sm font-medium text-slate-700" for="password">Password</label>
+                <input class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" type="password" id="password" name="password" autocomplete="current-password" required>
+            </div>
+
+            <button class="inline-flex min-h-11 w-full items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200" type="submit">Log In</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-slate-600">
+            New to the institute?
+            <a class="font-semibold text-indigo-600 hover:text-indigo-700" href="{{ route('register') }}">Create an account</a>
+        </p>
+    </section>
+</div>
 @endsection

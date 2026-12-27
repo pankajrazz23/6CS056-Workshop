@@ -4,42 +4,54 @@
 
 @section('content')
 
-<h1>Student Management</h1>
+<div class="space-y-6">
+    <header class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+        <div>
+            <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600">Training Institute</p>
+            <h1 class="mt-1 text-3xl font-bold tracking-tight text-slate-900">Students</h1>
+            <p class="mt-2 text-sm text-slate-600">Manage student profiles and contact information.</p>
+        </div>
+        <a class="inline-flex min-h-11 items-center justify-center rounded-md bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-indigo-700 focus:outline-none focus:ring-4 focus:ring-indigo-200" href="{{ route('students.create') }}">+ Add Student</a>
+    </header>
 
-<a href="{{ route('students.create') }}">+ Add New Student</a>
+    <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="flex flex-col gap-4 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div>
+                <h2 class="text-lg font-semibold text-slate-900">Student Directory</h2>
+                <p class="mt-1 text-sm text-slate-500">Search, view, and update student records.</p>
+            </div>
+            <div class="w-full sm:max-w-xs">
+                <label class="mb-1.5 block text-sm font-medium text-slate-700" for="student-search">Search students</label>
+                <input class="block w-full rounded-md border border-slate-300 bg-white px-3 py-2.5 text-sm text-slate-900 shadow-sm outline-none transition placeholder:text-slate-400 focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100" type="search" id="student-search" placeholder="Search students..." autocomplete="off">
+            </div>
+        </div>
+        <p class="min-h-6 px-4 pt-2 text-sm text-rose-600 sm:px-6" id="student-status" role="status" aria-live="polite"></p>
 
-<hr>
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[700px] text-left text-sm">
+                <thead class="bg-slate-50 text-xs uppercase tracking-wide text-slate-500">
+                    <tr>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold" scope="col">No.</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold" scope="col">Name</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold" scope="col">Email</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold" scope="col">Phone</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold" scope="col">Date of Birth</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold" scope="col">Age</th>
+                        <th class="whitespace-nowrap px-4 py-3 font-semibold" scope="col">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="student-table-body"></tbody>
+            </table>
+        </div>
 
-<h2>All Students</h2>
-
-<label for="student-search">Search Students</label><br>
-<input
-    type="search"
-    id="student-search"
-    placeholder="Search students..."
-    autocomplete="off"
->
-<p id="student-status" role="status" aria-live="polite"></p>
-
-<table border="1" cellpadding="10" cellspacing="0">
-    <thead>
-        <tr>
-            <th>No.</th>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Phone</th>
-            <th>Date of Birth</th>
-            <th>Age</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody id="student-table-body"></tbody>
-</table>
-
-<div id="student-pagination">
-    <button type="button" id="student-previous" disabled>Previous</button>
-    <span id="student-page">Page 1 of 1</span>
-    <button type="button" id="student-next" disabled>Next</button>
+        <div class="flex flex-col gap-3 border-t border-slate-200 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6" id="student-pagination">
+            <span class="text-sm text-slate-500" id="student-page">Page 1 of 1</span>
+            <div class="flex gap-2">
+                <button class="inline-flex min-h-10 items-center justify-center rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50" type="button" id="student-previous" disabled>Previous</button>
+                <button class="inline-flex min-h-10 items-center justify-center rounded-md border border-slate-300 px-3 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50" type="button" id="student-next" disabled>Next</button>
+            </div>
+        </div>
+    </section>
 </div>
 
 @endsection
@@ -59,12 +71,14 @@
 
     function appendStudentCell(row, value) {
         const cell = document.createElement('td');
+        cell.className = 'whitespace-nowrap px-4 py-3';
         cell.textContent = value ?? '';
         row.append(cell);
     }
 
     function buildStudentRow(student, index, page, perPage) {
         const row = document.createElement('tr');
+        row.className = 'transition-colors hover:bg-slate-50';
         appendStudentCell(row, (page - 1) * perPage + index + 1);
         appendStudentCell(row, student.name);
         appendStudentCell(row, student.email);
@@ -73,17 +87,20 @@
         appendStudentCell(row, student.age ?? 'N/A');
 
         const actions = document.createElement('td');
+        actions.className = 'whitespace-nowrap px-4 py-3';
         const studentUrl = `${studentBaseUrl}/${encodeURIComponent(student.id)}`;
 
         const viewLink = document.createElement('a');
+        viewLink.className = 'mr-3 font-medium text-indigo-600 hover:text-indigo-800';
         viewLink.href = studentUrl;
         viewLink.textContent = 'View';
-        actions.append(viewLink, document.createTextNode(' | '));
+        actions.append(viewLink);
 
         const editLink = document.createElement('a');
+        editLink.className = 'mr-3 font-medium text-indigo-600 hover:text-indigo-800';
         editLink.href = `${studentUrl}/edit`;
         editLink.textContent = 'Edit';
-        actions.append(editLink, document.createTextNode(' | '));
+        actions.append(editLink);
 
         const form = document.createElement('form');
         form.action = studentUrl;
@@ -106,6 +123,7 @@
         methodInput.value = 'DELETE';
 
         const deleteButton = document.createElement('button');
+        deleteButton.className = 'font-medium text-rose-600 hover:text-rose-800';
         deleteButton.type = 'submit';
         deleteButton.textContent = 'Delete';
         form.append(tokenInput, methodInput, deleteButton);
@@ -120,7 +138,9 @@
 
         if (students.length === 0) {
             const row = document.createElement('tr');
+            row.className = 'hover:bg-slate-50';
             const cell = document.createElement('td');
+            cell.className = 'px-4 py-10 text-center text-slate-500';
             cell.colSpan = 7;
             cell.textContent = 'No students found.';
             row.append(cell);

@@ -3,8 +3,8 @@
         "laravel-boost": {
             "command": "wsl.exe",
             "args": [
-                "/usr/bin/php8.3",
-                "/home/pankaj_240119/6CS056/6CS056-Laravel/artisan",
+                "/usr/bin/php8.4",
+                "/home/pankaj_240119/6CS056/6CS056-Workshop/artisan",
                 "boost:mcp"
             ]
         }
